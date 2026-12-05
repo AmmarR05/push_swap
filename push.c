@@ -43,5 +43,3 @@ void    pb(t_stack *a, t_stack *b,t_stats *stats)
     stats->pb++;
 	write(1,"pb\n",3);
 }
-
-

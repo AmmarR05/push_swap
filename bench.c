@@ -12,7 +12,17 @@ int get_bench(int argc, char **argv)
 }
 static void print_double(double disorder)
 {
-    (void)disorder;
+    int percentage;
+    int integer;
+    int decimal;
+
+    percentage = (int)(disorder * 10000 + 0.5);
+    integer = percentage / 100;
+    decimal = percentage % 100;
+    ft_printf("[bench] disorder: %d.", integer);
+    if (decimal < 10)
+        ft_printf("0");
+    ft_printf("%d%%\n", decimal);
 }
 
 static void print_flag(int flag, int real_flag)
