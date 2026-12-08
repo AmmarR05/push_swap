@@ -90,11 +90,13 @@ It is 0 for a sorted stack and 1 for a stack in reverse order. It is computed on
 2. For each chunk, scan A once: if the top element belongs to the current chunk, `pb` it, otherwise `ra`. If the element belongs to the lower half of the chunk, also `rb`, so small values sink toward the bottom of B.
 3. When A is empty, repeatedly find the maximum of B, bring it to the top with `rb` or `rrb` (shortest direction) and `pa` it. A is built in descending pushes, so it ends up ascending.
 
+**Complexity (upper bound):** phase 1 scans A once per chunk: `k * n = n√n` operations at most. In phase 2, B is grouped by chunk, so the maximum is usually close to the top or the bottom of B, which costs about `√n` rotations per element: `n * √n` again. Total: O(n√n) operations. This is an operation-count estimate, not a strict worst-case proof.
+
 **Why:** B is already roughly ordered by chunk, so finding the maximum in B costs few rotations. With about √n chunks, each element is moved a bounded number of times, which gives about O(n√n) operations: much better than O(n²) on medium disorder, without the overhead of radix sort.
 
 ### Complex strategy: LSD radix sort, O(n log n)
 
-1. Replace each value by its rank (0 to n-1), computed on the fly, so negative numbers and large gaps are not a problem.
+1. Use the rank of each value (0 to n-1, computed on the fly by counting the smaller values in both stacks) instead of the value itself, so negative numbers and large gaps are not a problem.
 2. Let `bits` be the number of bits of `n - 1`. For each bit from the least significant:
    - for each element of A: if the bit is 0, `pb`; otherwise `ra`;
    - then `pa` everything back from B to A.
@@ -112,6 +114,21 @@ It is 0 for a sorted stack and 1 for a stack in reverse order. It is computed on
 
 An already sorted input (disorder 0) produces no instruction.
 
+**Rationale for the thresholds:** the values 0.2 and 0.5 are the regime limits fixed by the subject. Each regime gets the strategy whose operation count matches its class: Simple O(n²) below 0.2, Medium O(n√n) from 0.2 to 0.5, Complex O(n log n) from 0.5. Radix sort is used for highly disordered input because its operation count does not depend on the initial order, while selection sort is kept for low disorder because it is the simplest and has no setup cost.
+
+### Complexity summary (Push_swap operation model)
+
+| Strategy | Time (operations) | Upper-bound argument |
+|---|---|---|
+| Simple | O(n²) | n selections, each costs at most n/2 rotations, plus n `pb` and n `pa` |
+| Medium | O(n√n) | about √n chunk scans of n operations, then about √n rotations per element |
+| Complex | O(n log n) | `ceil(log2 n)` passes, each at most 2n operations |
+| Adaptive | one of the above | depends on the measured disorder |
+
+### Space complexity
+
+Stack A and stack B are arrays of capacity n, so the memory used is O(n). The three strategies use only O(1) extra memory (a few counters), and the operation counters are a fixed-size structure. The disorder computation also uses O(1) extra memory (time O(n²)).
+
 The complexity classes refer to the number of generated Push_swap operations, not to the CPU cost of manipulating the arrays.
 
 ### Benchmark
@@ -125,6 +142,14 @@ Performance targets of the project (target values, not measured results):
 | Minimum | < 2000 | < 12000 |
 | Good | < 1500 | < 8000 |
 | Excellent | < 700 | < 5500 |
+
+## Team contributions
+
+- **amradwan:** input parsing and validation (`main.c`), the stack operations (`swap.c`, `push.c`, `rotate.c`, `reverse_rotate.c`), the disorder metric (`disorder.c`), and the simple strategy (`simple_sort.c`).
+- **hdaya:** the medium strategy (`medium_sort.c`), the complex strategy (`complex_sort.c`), the flag parsing (`flag.c`), the benchmark mode (`bench.c`), and the Makefile.
+- **Both:** the adaptive strategy and its thresholds, testing with the checker, and writing this README.
+
+Both learners understand and can explain all the algorithms and the whole code.
 
 ## Resources
 

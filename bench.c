@@ -49,9 +49,6 @@ static void	print_flag(int flag, int real_flag)
 
 static void	print_operation(t_stats *stats)
 {
-	stats->total = stats->sa + stats->sb + stats->ss + stats->pa
-		+ stats->pb + stats->ra + stats->rb + stats->rr
-		+ stats->rra + stats->rrb + stats->rrr;
 	ft_printf("[bench] total_ops: %d\n", stats->total);
 	ft_printf("[bench] sa: %d sb: %d ss: %d pa: %d pb: %d\n",
 		stats->sa, stats->sb, stats->ss, stats->pa, stats->pb);

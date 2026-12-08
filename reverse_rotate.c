@@ -23,6 +23,7 @@ void	rra(t_stack *a, t_stats *stats)
 		return ;
 	reverse_rotate(a);
 	stats->rra++;
+    stats->total++;
 	write(1, "rra\n", 4);
 }
 
@@ -32,6 +33,7 @@ void	rrb(t_stack *b, t_stats *stats)
 		return ;
 	reverse_rotate(b);
 	stats->rrb++;
+    stats->total++;
 	write(1, "rrb\n", 4);
 }
 
@@ -42,5 +44,6 @@ void	rrr(t_stack *a, t_stack *b, t_stats *stats)
 	reverse_rotate(a);
 	reverse_rotate(b);
 	stats->rrr++;
+    stats->total++;
 	write(1, "rrr\n", 4);
 }
