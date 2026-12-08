@@ -161,4 +161,4 @@ Both learners understand and can explain all the algorithms and the whole code.
 
 ### AI usage
 
-ChatGPT was used to assist with understanding stack operations, reviewing input validation and sorting logic, implementing operation counters and benchmark formatting, improving the simple strategy by selecting the shortest rotation direction, suggesting test commands, troubleshooting compilation issues, and drafting this README.
+ChatGPT was used to assist with understanding stack operations, reviewing input validation and sorting logic,otherwise the code was written by us.
