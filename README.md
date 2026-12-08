@@ -145,7 +145,7 @@ Performance targets of the project (target values, not measured results):
 
 ## Team contributions
 
-- **amradwan:** input parsing and validation (`main.c`), the stack operations (`swap.c`, `push.c`, `rotate.c`, `reverse_rotate.c`), the disorder metric (`disorder.c`), and the simple strategy (`simple_sort.c`).
+- **amradwan:** input parsing and validation (`parsing.c`), the stack operations (`swap.c`, `push.c`, `rotate.c`, `reverse_rotate.c`), the disorder metric (`disorder.c`), and the simple strategy (`simple_sort.c`).
 - **hdaya:** the medium strategy (`medium_sort.c`), the complex strategy (`complex_sort.c`), the flag parsing (`flag.c`), the benchmark mode (`bench.c`), and the Makefile.
 - **Both:** the adaptive strategy and its thresholds, testing with the checker, and writing this README.
 
