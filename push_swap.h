@@ -48,19 +48,30 @@ void	rra(t_stack *a, t_stats *stats);
 void	rrb(t_stack *b, t_stats *stats);
 void	rrr(t_stack *a, t_stack *b, t_stats *stats);
 
+/* Disorder */
 double	compute_disorder(t_stack *a);
 
-/*sort algo*/
+/* Sorting Algorithms */
 void	min_max_sort(t_stack *a, t_stack *b, t_stats *stats);
+void	medium_sort(t_stack *a, t_stack *b, t_stats *stats);
+void	complex_sort(t_stack *a, t_stack *b, t_stats *stats);
 
-/*flag*/
+/* Flags */
 int		number_of_flag(int argc, char **argv);
 int		get_strategy(int argc, char **argv);
 int		valid_flags(int argc, char **argv);
 
-/*bench*/
+/* Benchmark */
 void	print_benchmark(double disorder, int flag, int real_flag,
 			t_stats *stats);
 int		get_bench(int argc, char **argv);
+
+/* Parsing */
+int		init_stacks(t_stack *a, t_stack *b, int argc, char **argv);
+int		fill_stack(t_stack *a, int argc, char **argv);
+int		has_duplicates(t_stack *a);
+
+/* Run Sort */
+void	run_sort(t_stack *a, t_stack *b, t_stats *stats, char **argv);
 
 #endif
