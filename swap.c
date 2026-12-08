@@ -17,7 +17,7 @@ void	sa(t_stack *a, t_stats *stats)
 		return ;
 	swap_stack(a);
 	stats->sa++;
-    stats->total++;
+	stats->total++;
 	write(1, "sa\n", 3);
 }
 
@@ -27,7 +27,7 @@ void	sb(t_stack *b, t_stats *stats)
 		return ;
 	swap_stack(b);
 	stats->sb++;
-    stats->total++;
+	stats->total++;
 	write(1, "sb\n", 3);
 }
 
@@ -38,6 +38,6 @@ void	ss(t_stack *a, t_stack *b, t_stats *stats)
 	swap_stack(a);
 	swap_stack(b);
 	stats->ss++;
-    stats->total++;
+	stats->total++;
 	write(1, "ss\n", 3);
 }

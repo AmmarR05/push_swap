@@ -23,7 +23,7 @@ void	ra(t_stack *a, t_stats *stats)
 		return ;
 	rotate(a);
 	stats->ra++;
-    stats->total++;
+	stats->total++;
 	write(1, "ra\n", 3);
 }
 
@@ -33,7 +33,7 @@ void	rb(t_stack *b, t_stats *stats)
 		return ;
 	rotate(b);
 	stats->rb++;
-    stats->total++;
+	stats->total++;
 	write(1, "rb\n", 3);
 }
 
@@ -44,6 +44,6 @@ void	rr(t_stack *a, t_stack *b, t_stats *stats)
 	rotate(a);
 	rotate(b);
 	stats->rr++;
-    stats->total++;
+	stats->total++;
 	write(1, "rr\n", 3);
 }

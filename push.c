@@ -40,7 +40,7 @@ void	pa(t_stack *a, t_stack *b, t_stats *stats)
 	deletefisrt(b);
 	addfirst(a, top_b);
 	stats->pa++;
-    stats->total++;
+	stats->total++;
 	write(1, "pa\n", 3);
 }
 
@@ -54,6 +54,6 @@ void	pb(t_stack *a, t_stack *b, t_stats *stats)
 	deletefisrt(a);
 	addfirst(b, top_a);
 	stats->pb++;
-    stats->total++;
+	stats->total++;
 	write(1, "pb\n", 3);
 }
