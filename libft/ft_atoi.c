@@ -12,9 +12,9 @@
 
 int	ft_atoi(const char *nptr)
 {
-	int	count;
-	int	neg;
 	long	number;
+	int		count;
+	int		neg;
 
 	count = 0;
 	neg = 1;

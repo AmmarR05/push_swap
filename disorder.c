@@ -1,10 +1,11 @@
 #include "push_swap.h"
+
 double	compute_disorder(t_stack *a)
 {
-	int		i;
-	int		j;
-	int		mistakes;
-	int		total_pairs;
+	int	i;
+	int	j;
+	int	mistakes;
+	int	total_pairs;
 
 	mistakes = 0;
 	total_pairs = 0;

@@ -114,7 +114,7 @@ int main(int argc ,char **argv)
     if (disorder == 0.0)
 	{
         if (bench == 1){}
-            //print_benchmark(disorder ,flag,real_flag,&stats);
+            print_benchmark(disorder ,flag,real_flag,&stats);
     	free(a.data);
     	free(b.data);
     	return (0);

@@ -1,36 +1,46 @@
 #include "push_swap.h"
-static int find_min(t_stack *a)
+
+static int	find_min_index(t_stack *a)
 {
-	if(a->size == 0)
-		return 0;
-	int min = a->data[0];
-	int count = 1;
-	while(a->size > count)
+	int	min_index;
+	int	i;
+
+	min_index = 0;
+	i = 1;
+	while (i < a->size)
 	{
-		if(a->data[count] < min)
-			min = a->data[count];
-		count++;
+		if (a->data[i] < a->data[min_index])
+			min_index = i;
+		i++;
 	}
-	return min;
+	return (min_index);
 }
 
-void min_max_sort(t_stack *a, t_stack *b , t_stats *stats)
+void	min_max_sort(t_stack *a, t_stack *b, t_stats *stats)
 {
-	int min;
-	if(a->size == 0)
-		return;
-	min = find_min(a);
+	int	min_index;
+
 	while (a->size > 0)
 	{
-		if(a->data[0] == min)
+		min_index = find_min_index(a);
+		if (min_index <= a->size / 2)
 		{
-			pb(a, b,stats);
-			if(a->size != 0)
-				min = find_min(a);
+			while (min_index > 0)
+			{
+				ra(a, stats);
+				min_index--;
+			}
 		}
 		else
-			ra(a,stats);
+		{
+			while (min_index < a->size)
+			{
+				rra(a, stats);
+				min_index++;
+			}
+		}
+		pb(a, b, stats);
 	}
 	while (b->size > 0)
-		pa(a,b,stats);
+		pa(a, b, stats);
 }

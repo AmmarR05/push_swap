@@ -4,12 +4,12 @@
 # include <stdlib.h>
 # include <unistd.h>
 # include "libft/libft.h"
-#include "ft_printf/ft_printf.h"
+# include "ft_printf/ft_printf.h"
 
 typedef struct s_stack
 {
 	int	*data;
-	int	size;	
+	int	size;
 	int	capacity;
 }	t_stack;
 
@@ -50,17 +50,17 @@ void	rrr(t_stack *a, t_stack *b, t_stats *stats);
 
 double	compute_disorder(t_stack *a);
 
-
 /*sort algo*/
-void min_max_sort(t_stack *a, t_stack *b, t_stats *stats);
+void	min_max_sort(t_stack *a, t_stack *b, t_stats *stats);
+
 /*flag*/
-int number_of_flag(int argc ,char **argv);
-int get_strategy(int argc, char **argv);
-int valid_flags(int argc, char **argv);
+int		number_of_flag(int argc, char **argv);
+int		get_strategy(int argc, char **argv);
+int		valid_flags(int argc, char **argv);
 
 /*bench*/
-void    print_benchmark(double disorder, int flag, int real_flag, t_stats *stats);
-int get_bench(int argc, char **argv);
-
+void	print_benchmark(double disorder, int flag, int real_flag,
+			t_stats *stats);
+int		get_bench(int argc, char **argv);
 
 #endif
