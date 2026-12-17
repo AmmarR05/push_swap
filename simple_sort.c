@@ -28,31 +28,48 @@ static int	find_min_index(t_stack *a)
 	return (min_index);
 }
 
-void	min_max_sort(t_stack *a, t_stack *b, t_stats *stats)
+static void	push_min(t_stack *a, t_stack *b, t_stats *stats)
 {
 	int	min_index;
 
-	while (a->size > 0)
+	min_index = find_min_index(a);
+	if (min_index <= a->size / 2)
 	{
-		min_index = find_min_index(a);
-		if (min_index <= a->size / 2)
+		while (min_index > 0)
 		{
-			while (min_index > 0)
-			{
-				ra(a, stats);
-				min_index--;
-			}
+			ra(a, stats);
+			min_index--;
 		}
-		else
-		{
-			while (min_index < a->size)
-			{
-				rra(a, stats);
-				min_index++;
-			}
-		}
-		pb(a, b, stats);
 	}
+	else
+	{
+		while (min_index < a->size)
+		{
+			rra(a, stats);
+			min_index++;
+		}
+	}
+	pb(a, b, stats);
+}
+
+static void	sort_three(t_stack *a, t_stats *stats)
+{
+	if (a->size == 3)
+	{
+		if (a->data[0] > a->data[1] && a->data[0] > a->data[2])
+			ra(a, stats);
+		else if (a->data[1] > a->data[2])
+			rra(a, stats);
+	}
+	if (a->size >= 2 && a->data[0] > a->data[1])
+		sa(a, stats);
+}
+
+void	min_max_sort(t_stack *a, t_stack *b, t_stats *stats)
+{
+	while (a->size > 3)
+		push_min(a, b, stats);
+	sort_three(a, stats);
 	while (b->size > 0)
 		pa(a, b, stats);
 }
