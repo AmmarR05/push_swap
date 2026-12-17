@@ -102,7 +102,7 @@ With this, 3 numbers take at most 2 operations and 5 numbers at most 10.
 1. Use the rank of each value (0 to n-1, computed on the fly by counting the smaller values in both stacks) instead of the value itself, so negative numbers and large gaps are not a problem.
 2. Let `bits` be the number of bits of `n - 1`. For each bit from the least significant:
    - for each element of A: if the bit is 0, `pb`; otherwise `ra`;
-   - then `pa` everything back from B to A.
+   - then go through B once: if the **next** bit is 1, `pa`; if it is 0, `rb` and keep it in B, because the next pass would push it there again. After the last bit, everything is pushed back with `pa`.
 3. After the last bit, A is sorted.
 
 **Why:** each pass is stable and costs at most about 2n operations (n for the scan, n for the push back), and there are only `log2(n)` passes. The number of operations depends on n and not on the initial order, so it is predictable on highly disordered inputs.
@@ -117,7 +117,7 @@ With this, 3 numbers take at most 2 operations and 5 numbers at most 10.
 
 An already sorted input (disorder 0) produces no instruction.
 
-**Small inputs:** with 5 numbers or fewer, adaptive mode always uses the Simple strategy, whatever the disorder. At this size the asymptotic classes make no difference, and radix sort would use far more operations (up to 25 for 5 numbers). An explicit `--medium` or `--complex` flag still runs that strategy.
+**Small inputs:** with 5 numbers or fewer, adaptive mode always uses the Simple strategy, whatever the disorder. At this size the asymptotic classes make no difference, and radix sort would use far more operations (up to 21 for 5 numbers). An explicit `--medium` or `--complex` flag still runs that strategy.
 
 **Rationale for the thresholds:** the values 0.2 and 0.5 are the regime limits fixed by the subject. Each regime gets the strategy whose operation count matches its class: Simple O(n²) below 0.2, Medium O(n√n) from 0.2 to 0.5, Complex O(n log n) from 0.5. Radix sort is used for highly disordered input because its operation count does not depend on the initial order, while selection sort is kept for low disorder because it is the simplest and has no setup cost.
 
@@ -166,4 +166,4 @@ Both learners understand and can explain all the algorithms and the whole code.
 
 ### AI usage
 
-ChatGPT was used to assist with understanding stack operations and reviewing input validation and sorting logic. Claude (Anthropic) was used to test the program, to write the small-input sorting (`sort_three` in `simple_sort.c` and the size check in `run_sort.c`) and to update the related parts of this README. The rest of the code was written by us.
+ChatGPT was used to assist with understanding stack operations and reviewing input validation and sorting logic. Claude (Anthropic) was used to test the program, to write the small-input sorting (`sort_three` in `simple_sort.c` and the size check in `run_sort.c`), to improve the radix sort (`push_back` in `complex_sort.c`) and to update the related parts of this README. The rest of the code was written by us.
