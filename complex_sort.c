@@ -6,7 +6,7 @@
 /*   By: hdaya <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 16:11:44 by hdaya          #+#    #+#             */
-/*   Updated: 2026/12/08 16:20:01 by amradwan         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:20:01 by hdaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,8 +62,21 @@ static void	sort_bit(t_stack *a, t_stack *b, t_stats *stats, int bit)
 			ra(a, stats);
 		i++;
 	}
-	while (b->size > 0)
-		pa(a, b, stats);
+}
+
+static void	push_back(t_stack *a, t_stack *b, t_stats *stats, int bit)
+{
+	int	size;
+
+	size = b->size;
+	while (size > 0)
+	{
+		if (((get_rank(a, b, b->data[0]) >> bit) & 1) == 0)
+			rb(b, stats);
+		else
+			pa(a, b, stats);
+		size--;
+	}
 }
 
 void	complex_sort(t_stack *a, t_stack *b, t_stats *stats)
@@ -75,9 +88,13 @@ void	complex_sort(t_stack *a, t_stack *b, t_stats *stats)
 		return ;
 	max_bits = get_max_bits(a->size - 1);
 	bit = 0;
-	while (bit < max_bits)
+	while (bit < max_bits - 1)
 	{
 		sort_bit(a, b, stats, bit);
+		push_back(a, b, stats, bit + 1);
 		bit++;
 	}
+	sort_bit(a, b, stats, bit);
+	while (b->size > 0)
+		pa(a, b, stats);
 }
