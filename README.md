@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by amradwan, hdaya.*
+*This activity has been created as part of the 42 curriculum by amradwan, hdaya.*
 
 # Push_swap
 
@@ -79,8 +79,11 @@ It is 0 for a sorted stack and 1 for a stack in reverse order. It is computed on
 
 1. Find the index of the smallest element in A.
 2. Bring it to the top with `ra` if it is in the first half, or `rra` if it is in the second half (the shortest direction).
-3. `pb` it. Repeat until A is empty.
-4. Push everything back with `pa`. Since the smallest element went first, A ends up in ascending order.
+3. `pb` it. Repeat until only 3 elements are left in A.
+4. Sort those 3 directly with at most 2 operations (`ra` or `rra` to put the largest at the bottom, then `sa` if needed).
+5. Push everything back with `pa`. Since the smallest element went first, A ends up in ascending order.
+
+With this, 3 numbers take at most 2 operations and 5 numbers at most 10.
 
 **Why:** it is simple, needs no preprocessing, and each element costs at most n/2 rotations. On an almost sorted input it is cheap enough, so it is used when disorder is low.
 
@@ -113,6 +116,8 @@ It is 0 for a sorted stack and 1 for a stack in reverse order. It is computed on
 | 50% or above | Complex |
 
 An already sorted input (disorder 0) produces no instruction.
+
+**Small inputs:** with 5 numbers or fewer, adaptive mode always uses the Simple strategy, whatever the disorder. At this size the asymptotic classes make no difference, and radix sort would use far more operations (up to 25 for 5 numbers). An explicit `--medium` or `--complex` flag still runs that strategy.
 
 **Rationale for the thresholds:** the values 0.2 and 0.5 are the regime limits fixed by the subject. Each regime gets the strategy whose operation count matches its class: Simple O(n²) below 0.2, Medium O(n√n) from 0.2 to 0.5, Complex O(n log n) from 0.5. Radix sort is used for highly disordered input because its operation count does not depend on the initial order, while selection sort is kept for low disorder because it is the simplest and has no setup cost.
 
@@ -161,4 +166,4 @@ Both learners understand and can explain all the algorithms and the whole code.
 
 ### AI usage
 
-ChatGPT was used to assist with understanding stack operations, reviewing input validation and sorting logic,otherwise the code was written by us.
+ChatGPT was used to assist with understanding stack operations and reviewing input validation and sorting logic. Claude (Anthropic) was used to test the program, to write the small-input sorting (`sort_three` in `simple_sort.c` and the size check in `run_sort.c`) and to update the related parts of this README. The rest of the code was written by us.
