@@ -12,11 +12,11 @@
 
 #include "push_swap.h"
 
-static int	resolve_strategy(int flag, double disorder)
+static int	resolve_strategy(int flag, double disorder, int size)
 {
 	if (flag != 0)
 		return (flag);
-	if (disorder < 0.2)
+	if (size <= 5 || disorder < 0.2)
 		return (1);
 	else if (disorder < 0.5)
 		return (2);
@@ -48,7 +48,7 @@ void	run_sort(t_stack *a, t_stack *b, t_stats *stats, char **argv)
 	disorder = compute_disorder(a);
 	real_flag = get_strategy(argc, argv);
 	bench = get_bench(argc, argv);
-	flag = resolve_strategy(real_flag, disorder);
+	flag = resolve_strategy(real_flag, disorder, a->size);
 	if (disorder != 0.0)
 		execute_sort(a, b, stats, flag);
 	if (bench == 1)
